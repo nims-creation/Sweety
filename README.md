@@ -6,6 +6,66 @@ A small full-stack web app for diabetes patients to record up to four blood gluc
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph FE["🖥️  React Frontend  (Vite · localhost:5173)"]
+        direction TB
+        P1["Auth Pages\nRegister / Login"]
+        P2["Readings Page\nAdd · Edit · Delete · Paginate"]
+        P3["Reports Page\nDaily · Month-to-date · Monthly"]
+        P4["Glucose Chart\n(Recharts line chart)"]
+    end
+
+    subgraph API["⚙️  Node.js + Express API  (localhost:4000)"]
+        direction TB
+        R1["POST /auth/register\nPOST /auth/login"]
+        R2["GET · POST · PUT · DELETE\n/readings"]
+        R3["GET /reports/daily\nGET /reports/month-to-date\nGET /reports/monthly"]
+        MW1["🔐 JWT Auth Middleware"]
+        MW2["✅ express-validator"]
+    end
+
+    subgraph DB["🗄️  PostgreSQL Database"]
+        T1[("users\nid · name · email · password_hash")]
+        T2[("readings\nid · user_id · date · slot · value")]
+    end
+
+    P1 -- "axios  Bearer token" --> R1
+    P2 -- "axios  Bearer token" --> R2
+    P3 -- "axios  Bearer token" --> R3
+    P4 -- "axios  Bearer token" --> R2
+
+    R1 --> MW2
+    R2 --> MW1
+    R3 --> MW1
+    MW1 --> MW2
+
+    R1 -- "bcrypt hash\nINSERT / SELECT" --> T1
+    R2 -- "INSERT · UPDATE\nDELETE · SELECT" --> T2
+    R3 -- "SELECT · AVG · MAX · MIN" --> T2
+```
+
+### Request flow
+
+```
+Browser  →  React (Vite)  →  axios  →  Express API  →  PostgreSQL
+                 ↑                           |
+                 └──────── JSON response ────┘
+```
+
+| Layer | Technology | Responsibility |
+|---|---|---|
+| Frontend | React 19, React Router, Vite | UI, routing, state, axios calls |
+| Auth | JWT (jsonwebtoken), bcrypt | Token signing, password hashing |
+| API | Node.js, Express 5, express-validator | Routes, validation, business logic |
+| Database | PostgreSQL 15+, `pg` pool | Persistent storage, constraints |
+| Testing | Vitest + React Testing Library (FE), Node test runner (BE) | Unit & integration tests |
+| Deployment | Docker Compose | Orchestrates DB + API + Client |
+
+---
+
 ## Quick start (manual setup)
 
 ### Prerequisites

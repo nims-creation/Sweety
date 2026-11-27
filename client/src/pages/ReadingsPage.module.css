@@ -1,0 +1,62 @@
+.page {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.heading {
+  font-size: 1.8rem;
+  color: #c0392b;
+  margin-bottom: 1.5rem;
+}
+
+.list {
+  margin-top: 2.5rem;
+}
+
+.list h2 {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 0.4rem;
+}
+
+.info {
+  color: #666;
+}
+
+.error {
+  color: #c0392b;
+  background: #fdecea;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+}
+
+.empty {
+  color: #888;
+  font-style: italic;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pagination button {
+  background: #c0392b;
+  color: #fff;
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

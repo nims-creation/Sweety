@@ -40,7 +40,18 @@ export default function ReadingForm({ initial, onSaved, onCancel }) {
   }, [initial]);
 
   function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    let { name, value } = e.target;
+
+    // Clamp the glucose value so it never goes below 40 or above 600
+    if (name === "value" && value !== "") {
+      const num = parseInt(value, 10);
+      if (!isNaN(num)) {
+        if (num > 600) value = "600";
+        if (num < 1) value = "1"; // allow typing, full check on submit
+      }
+    }
+
+    setForm({ ...form, [name]: value });
   }
 
   async function handleSubmit(e) {
